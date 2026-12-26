@@ -42,7 +42,7 @@
 
   function openModal(cert) {
     modalImage.innerHTML = cert.image
-      ? `<img src="/static/img/certificates/${cert.image}" alt="Certificado: ${cert.name}">`
+      ? `<img src="static/img/certificates/${cert.image}" alt="Certificado: ${cert.name}">`
       : "";
     modalImage.hidden = !cert.image;
     modalTitle.textContent = cert.name || "";

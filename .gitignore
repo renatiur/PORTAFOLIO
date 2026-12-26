@@ -22,3 +22,6 @@ Thumbs.db
 
 # Logs
 *.log
+
+# CV con datos personales: no versionar
+static/documents/*.pdf

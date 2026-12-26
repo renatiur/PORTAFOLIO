@@ -71,7 +71,7 @@ def index():
     )
 
 
-@app.route("/projects")
+@app.route("/projects/")
 def projects_page():
     portfolio_data = load_portfolio_data()
     projects = portfolio_data.get("projects", [])
@@ -85,7 +85,7 @@ def projects_page():
     )
 
 
-@app.route("/projects/<project_id>")
+@app.route("/projects/<project_id>/")
 def project_detail(project_id):
     portfolio_data = load_portfolio_data()
     projects = portfolio_data.get("projects", [])

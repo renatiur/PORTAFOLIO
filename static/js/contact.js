@@ -69,7 +69,7 @@
     };
 
     try {
-      const response = await fetch("/api/contact", {
+      const response = await fetch("api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -86,7 +86,15 @@
         window.PortfolioUtils?.showToast("No se pudo enviar el mensaje. Intenta de nuevo.", "error");
       }
     } catch (error) {
-      window.PortfolioUtils?.showToast("Error de conexión. Intenta más tarde.", "error");
+      // Sin backend (p. ej. GitHub Pages): abre el cliente de correo con el mensaje prellenado.
+      const mailLink = document.querySelector(".contact__links a[href^='mailto:']");
+      if (mailLink) {
+        const params = `subject=${encodeURIComponent(payload.subject)}&body=${encodeURIComponent(`${payload.message}\n\n— ${payload.name} (${payload.email})`)}`;
+        window.PortfolioUtils?.showToast("Abriendo tu cliente de correo para enviar el mensaje.", "success");
+        window.location.href = `${mailLink.getAttribute("href")}?${params}`;
+      } else {
+        window.PortfolioUtils?.showToast("Error de conexión. Intenta más tarde.", "error");
+      }
     } finally {
       submitButton.disabled = false;
     }
