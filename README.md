@@ -1,211 +1,231 @@
-# Renato Rodríguez · Portafolio profesional
+# Portafolio — Renato
 
-Portafolio estático de un desarrollador de software enfocado en backend, .NET, C#, Oracle e integraciones empresariales. Creado con HTML5, CSS3 y JavaScript Vanilla; funciona sin instalación, compilación, dependencias ni servidor.
+Portafolio profesional para un estudiante de Ingeniería de Sistemas y
+desarrollador backend. Aplicación Flask funcional (no una maqueta estática),
+con todo el contenido editable desde un único archivo JSON.
 
-## Ejecutar
+## Tecnologías
 
-Abre `index.html` directamente en Chrome, Edge, Firefox o Safari actualizado. También puedes usar **Open with Live Server** desde Visual Studio Code. Conserva todos los archivos en su estructura original.
+- **Backend:** Python 3, Flask, Jinja2
+- **Frontend:** HTML5, CSS3, JavaScript Vanilla (sin frameworks JS)
+- **Complementos:** Font Awesome (iconos), Google Fonts (Inter + JetBrains Mono)
+- **Animaciones:** implementación propia con `IntersectionObserver` (sin librerías externas)
 
-Los scripts se cargan con `defer`, sin módulos ES ni peticiones `fetch`, para admitir la apertura mediante `file://`. No se utiliza Node.js, backend, base de datos, autenticación ni panel administrativo.
+No se usa React, Angular, Vue, Bootstrap ni Tailwind: el diseño es CSS puro
+con variables (custom properties) para soportar Dark/Light mode.
 
-## Características
+## Arquitectura
 
-- Diseño oscuro, editor C# ilustrativo y recursos locales sin fuentes externas.
-- Ocho proyectos generados desde un único archivo de datos.
-- Buscador en tiempo real, coincidencias sin tildes, búsqueda por varias palabras y filtros combinados.
-- Detalles mediante `project.html?id=1`, arquitectura HTML/CSS y estado de proyecto inexistente.
-- Menú móvil, navegación activa, barra de progreso, botón volver arriba y animaciones con Intersection Observer.
-- Respeto de `prefers-reduced-motion`, enlaces accesibles, foco visible y formulario con errores asociados a cada campo.
-- Formulario que valida y prepara un correo con `mailto:` cuando se configura un destinatario. Nunca afirma haber enviado un mensaje.
-- Enlaces de correo, GitHub y LinkedIn configurados.
-- Distribución de proyectos: tres columnas en escritorio, dos hasta 1024 px y una hasta 539 px.
-
-## Estructura
-
-```text
-PORTAFOLIO/
-├── index.html
-├── project.html
-├── css/
-│   ├── styles.css
-│   ├── projects.css
-│   └── responsive.css
-├── js/
-│   ├── config.js
-│   ├── ui.js
-│   ├── app.js
-│   ├── projects-data.js
-│   ├── projects.js
-│   ├── project-detail.js
-│   ├── animations.js
-│   └── contact.js
-├── assets/
-│   ├── images/
-│   │   ├── projects/
-│   │   ├── profile/
-│   │   └── backgrounds/
-│   ├── icons/favicon.svg
-├── .gitignore
-├── .nojekyll
-└── README.md
+```
+portfolio/
+│
+├── app.py                     # Rutas Flask, carga de datos, validación de contacto
+├── requirements.txt
+├── README.md
+│
+├── data/
+│   └── portfolio.json         # TODO el contenido editable del sitio
+│
+├── templates/
+│   ├── base.html               # Layout: navbar, footer, meta tags, scripts
+│   ├── _macros.html            # Macros Jinja2 reutilizables (cards, timeline, etc.)
+│   ├── index.html               # Home: hero, sobre mí, skills, experiencia...
+│   ├── projects.html            # Listado de proyectos con búsqueda y filtros
+│   ├── project_detail.html      # Detalle de un proyecto (/projects/<id>)
+│   └── 404.html
+│
+└── static/
+    ├── css/style.css            # Todo el diseño (tokens, componentes, responsive)
+    ├── js/
+    │   ├── utils.js              # Helpers compartidos (debounce, toasts)
+    │   ├── theme.js               # Dark/Light mode + localStorage
+    │   ├── navigation.js           # Navbar, menú móvil, scroll progress, back-to-top
+    │   ├── animations.js            # Scroll reveal (alternativa ligera a AOS)
+    │   ├── terminal.js               # Animación de escritura en el hero
+    │   ├── modal.js                    # Modal de certificaciones
+    │   ├── projects.js                  # Búsqueda y filtro de proyectos (sin recargar)
+    │   └── contact.js                    # Validación y envío del formulario
+    ├── img/
+    │   ├── profile/
+    │   ├── projects/
+    │   └── certificates/
+    └── documents/
+        └── CV.pdf              # Debes agregar tu CV aquí (ver sección abajo)
 ```
 
-## Tema claro y oscuro
+## Instalación
 
-El botón de sol/luna del encabezado cambia el tema en ambas páginas. Se inicia en oscuro y la elección se guarda en LocalStorage con la clave `portfolio-theme`. Si el navegador bloquea el almacenamiento, el botón sigue funcionando durante la visita. Con `file://`, la persistencia entre archivos depende del navegador; Live Server permite compartir la preferencia entre ambas páginas.
+```bash
+python -m venv venv
+```
 
-`js/theme.js` se carga antes del CSS para aplicar la preferencia sin un destello del tema anterior; es la única excepción al uso de `defer`. Las variantes claras están en `css/themes.css`. El editor de código y las ilustraciones conservan sus fondos oscuros.
+Activar el entorno virtual:
 
-## Personalización
+- **Windows:** `venv\Scripts\activate`
+- **macOS/Linux:** `source venv/bin/activate`
 
-Edita `js/config.js`:
+Instalar dependencias:
 
-| Propiedad | Uso |
-| --- | --- |
-| `email` | Correo público y destinatario: `renatorod32@gmail.com`. |
-| `github` | Perfil configurado: `https://github.com/renatiur`. |
-| `linkedin` | Perfil proporcionado, ya configurado. |
-| `siteUrl` | URL HTTPS pública, incluida la subcarpeta del repositorio si corresponde. |
-| `metrics` | Indicadores de la sección Sobre mí. |
-| `technologies` | Categorías y tecnologías del grid. |
+```bash
+pip install -r requirements.txt
+```
 
-El correo, las fechas de experiencia y la formación se actualizaron desde el CV. GitHub está configurado con el perfil `renatiur`. No se han inventado fechas para los proyectos empresariales. Los enlaces pendientes explican su estado al activarse. El indicador `+10` proviene del requerimiento y no representa el número de fichas publicadas, que actualmente es ocho.
+## Ejecución
 
-La identidad visible y los textos editoriales se pueden modificar en `index.html`; `config.name` sirve como referencia central del perfil, pero no reemplaza automáticamente el texto del HTML. Los colores y las medidas están en las variables de `css/styles.css`.
+```bash
+python app.py
+```
 
-## Agregar o modificar proyectos
+Abre `http://127.0.0.1:5000` en tu navegador. El servidor corre en modo
+`debug=True`, así que los cambios en templates/CSS/JS se recargan solos; los
+cambios en `data/portfolio.json` se leen en cada request, sin reiniciar nada.
 
-Edita exclusivamente `js/projects-data.js`. Cada objeto incluye:
+## Personalización del contenido
 
-```javascript
-{
-  id: 9,
-  slug: 'nombre-del-proyecto',
-  title: 'Nombre del proyecto',
-  subtitle: 'Contexto breve',
-  shortDescription: 'Resumen para la tarjeta.',
-  description: 'Descripción completa.',
-  problem: 'Problema abordado.',
-  solution: 'Solución implementada.',
-  role: 'Tu participación real.',
-  challenges: ['Desafío técnico'],
-  results: ['Resultado verificable'],
-  context: 'Proyecto personal',
-  category: 'Web',
-  categories: ['Web', 'Backend', 'API'],
-  year: null,
-  status: 'En desarrollo',
-  technologies: ['C#', '.NET'],
-  features: ['Funcionalidad implementada'],
-  mainImage: 'assets/images/projects/nombre-del-proyecto.webp',
-  imageCaption: 'Descripción de la imagen.',
-  images: [
-    {
-      src: 'assets/images/projects/nombre-detalle.webp',
-      alt: 'Descripción accesible de la pantalla',
-      caption: 'Vista del módulo'
-    }
-  ],
-  architecture: ['Frontend', 'REST API', 'Lógica de negocio', 'Base de datos'],
-  learned: 'Aprendizajes del proyecto.'
+Todo el contenido (excepto textos fijos de UI) vive en `data/portfolio.json`.
+No es necesario tocar las plantillas para actualizar tu información.
+
+### Datos personales
+
+Edita el objeto `personal`:
+
+```json
+"personal": {
+  "first_name": "Renato",
+  "role": "Estudiante de Ingeniería de Sistemas | Backend Developer",
+  "tagline": "Tu descripción profesional breve...",
+  "email": "tu-email@ejemplo.com",
+  "github": "https://github.com/tu-usuario",
+  "linkedin": "https://linkedin.com/in/tu-usuario",
+  "cv_file": "CV.pdf",
+  "stats": [{ "value": "10+", "label": "Proyectos" }]
 }
 ```
 
-Usa un `id` numérico positivo único. `category` es la categoría visible; `categories` permite aparecer en varios filtros. Los filtros disponibles se definen en `js/projects.js`. `architecture: []` oculta el diagrama; `images: []` muestra el aviso de confidencialidad. Las fichas y el contador se actualizan automáticamente. Los destacados de experiencia se eligen por ID en `js/app.js`.
+### Agregar tu CV
 
-Los años se muestran como «por confirmar» hasta que los completes. Solo Control de Accesos se marca en producción porque ese estado fue proporcionado. «Caso profesional» identifica las demás fichas sin atribuir un estado de despliegue no confirmado.
+Coloca tu PDF en `static/documents/CV.pdf` (o cambia `cv_file` en el JSON si
+usas otro nombre). El botón "Descargar CV" del hero apunta automáticamente a
+ese archivo.
 
-Problemas, soluciones, participación, aprendizajes y resultados son redacciones iniciales basadas en las funciones descritas. Revísalas para reflejar tu participación exacta antes de compartir el portafolio. No se atribuyen mejoras porcentuales ni plazos inventados.
+### Cómo agregar tecnologías
 
-## Imágenes y capturas
+Dentro de `skills.categories`, cada categoría (`backend`, `databases`,
+`frontend`, `tools`, `devops`, `others`) tiene un arreglo `technologies`.
+Agrega objetos así:
 
-Las ocho ilustraciones SVG locales representan pantallas y flujos conceptuales; **no son capturas de los sistemas reales**. Son recursos vectoriales ligeros, adecuados para estos diagramas visuales. La arquitectura del detalle utiliza HTML y CSS, independientemente de estas ilustraciones.
+```json
+{
+  "name": "Python",
+  "icon": "fa-brands fa-python",
+  "description": "Lenguaje principal para backend y automatización."
+}
+```
 
-Puedes reemplazar las ilustraciones por imágenes WebP o AVIF autorizadas, preferentemente en proporción 600 × 330 y por debajo de 200 KB. Actualiza `mainImage`, `imageCaption` y las descripciones alternativas de la galería. Evita espacios y tildes en nombres de archivos. La galería admite imágenes locales dentro de `assets/` o URLs HTTPS.
+El icono es cualquier clase de [Font Awesome](https://fontawesome.com/icons).
+Una categoría sin tecnologías simplemente no se muestra.
 
-Las carpetas `profile` y `backgrounds` quedan reservadas para tus recursos; el diseño actual no necesita una foto. Las tarjetas usan carga diferida y dimensiones explícitas.
+### Cómo agregar experiencia
 
-## CV
+Agrega objetos al arreglo `experience`:
 
-El portafolio no ofrece descarga de CV y no incluye el PDF entre sus archivos publicados. El documento original se conserva fuera del repositorio.
+```json
+{
+  "company": "Nombre de la empresa",
+  "position": "Cargo",
+  "date": "Ene 2024 - Presente",
+  "description": "Breve resumen del rol.",
+  "responsibilities": ["Responsabilidad 1", "Responsabilidad 2"],
+  "achievements": ["Logro destacado"],
+  "technologies": ["Python", "PostgreSQL"]
+}
+```
 
-## Contacto
+### Cómo agregar educación
 
-1. El destinatario ya está configurado con el correo del CV. Puedes cambiarlo en `js/config.js`.
-2. El formulario valida nombre, correo, asunto y mensaje, y muestra un contador de hasta 2000 caracteres.
-3. Al pulsar «Enviar mensaje», se prepara el contenido y aparece «Abrir correo».
-4. Ese enlace abre la aplicación de correo del visitante. El visitante debe confirmar el envío allí.
+Agrega objetos al arreglo `education`:
 
-Sin un correo configurado, se explica que no se envió ningún mensaje y se ofrece LinkedIn como alternativa. No se guardan datos personales en LocalStorage ni se realizan peticiones externas. Copiar correo usa Clipboard API; cuando el navegador no lo permite, selecciona el texto para copiarlo manualmente.
+```json
+{
+  "institution": "Nombre de la universidad",
+  "degree": "Ingeniería de Sistemas",
+  "date": "2022 - Presente",
+  "status": "En curso",
+  "description": "Detalle opcional."
+}
+```
 
-Una futura integración con EmailJS o Formspree puede reemplazar el comportamiento de envío en `contact.js`, manteniendo la validación. No existe ninguna integración externa activa ni se incluyen claves.
+### Cómo agregar certificaciones
 
-## SEO
+Agrega objetos al arreglo `certifications` y coloca la imagen en
+`static/img/certificates/`:
 
-Ambas páginas incluyen título, descripción, autor, keywords, Open Graph, Twitter Card, favicon y theme color. Al configurar `siteUrl`, se añaden canonical y `og:url` con la ruta publicada. La página de detalle actualiza título y descripción según el proyecto.
+```json
+{
+  "name": "Nombre del certificado",
+  "institution": "Institución emisora",
+  "date": "2024",
+  "image": "nombre-archivo.png",
+  "description": "Qué cubre esta certificación.",
+  "link": "https://verificacion.ejemplo.com"
+}
+```
 
-Las plataformas sociales que no ejecutan JavaScript verán los metadatos genéricos del HTML en las páginas de detalle. Para vistas sociales particulares por proyecto sería necesario crear HTML estático independiente para cada ficha. No se incluye un canonical ficticio ni un dominio inventado.
+Al hacer clic en la tarjeta se abre un modal con estos datos.
 
-## Publicación
+### Cómo agregar proyectos
 
-El repositorio es `https://github.com/renatiur/PORTAFOLIO` y la URL de GitHub Pages configurada es `https://renatiur.github.io/PORTAFOLIO/`. La configuración local de esta URL no activa el alojamiento.
+Agrega objetos al arreglo `projects` (usa una imagen opcional en
+`static/img/projects/`; si no la agregas se muestra un placeholder):
 
-### Activar GitHub Pages
+```json
+{
+  "id": "identificador-unico-url",
+  "name": "Nombre del proyecto",
+  "image": "captura.png",
+  "description": "Resumen corto para la tarjeta.",
+  "problem": "Qué problema resuelve.",
+  "solution": "Cómo lo resuelve.",
+  "technologies": ["Python", "Flask", "PostgreSQL"],
+  "features": ["Funcionalidad 1", "Funcionalidad 2"],
+  "github": "https://github.com/tu-usuario/proyecto",
+  "demo": "https://tu-demo.ejemplo.com",
+  "screenshots": ["captura-1.png", "captura-2.png"],
+  "architecture": "Descripción de la arquitectura utilizada.",
+  "results": "Resultados o métricas obtenidas."
+}
+```
 
-1. Si GitHub muestra «Upgrade or make this repository public», abre **Settings → General → Danger Zone → Change repository visibility → Change to public** y confirma el cambio.
-2. Entra a **Settings → Pages** y selecciona **Deploy from a branch**, rama `main`, carpeta `/(root)` y **Save**.
-3. Espera a que termine el despliegue en **Actions**. La web estará en `https://renatiur.github.io/PORTAFOLIO/`.
+El campo `id` se usa en la URL: `/projects/<id>`. Cada proyecto se agrega
+automáticamente a `/projects`, a la vista previa del home y al filtro por
+tecnología — no hace falta tocar código.
 
-El archivo `index.html` debe estar en la raíz del repositorio. Para actualizaciones posteriores, guarda los cambios, crea un commit y usa **Sincronizar cambios** en VS Code.
+## Integrar el envío real de correos
 
-Estos archivos son compatibles con los planes gratuitos de alojamiento estático, sujetos a las condiciones de cada proveedor. Publica el contenido de `PORTAFOLIO`, con `index.html` en la raíz elegida. No necesitas instalar paquetes ni configurar un servidor propio.
+El formulario de contacto ya valida en cliente (`static/js/contact.js`) y en
+servidor (`POST /api/contact` en `app.py`). Ese endpoint es el punto de
+integración: reemplaza el `TODO` en `api_contact()` por tu proveedor
+preferido (SMTP con `smtplib`, SendGrid, Resend, etc.).
 
-### GitHub Pages
+## Verificación funcional
 
-1. Crea un repositorio y sube **el contenido** de `PORTAFOLIO` a su raíz.
-2. Abre **Settings → Pages → Build and deployment**.
-3. Selecciona **Deploy from a branch**, rama `main`, carpeta `/(root)` y guarda.
-4. Cuando GitHub publique la URL, cópiala en `config.siteUrl` y sube el cambio.
+Antes de dar por cerrada la base, se validó que:
 
-Se incluye `.nojekyll`. Si mantienes el portafolio dentro de un repositorio que contiene otros proyectos, Pages solo permite seleccionar la raíz o `/docs` como carpeta de una rama; mueve el contenido a `/docs` o configura un workflow específico. [Documentación oficial de GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
-
-### Vercel
-
-Importa el repositorio, selecciona **Other** como Framework Preset y establece la raíz del proyecto en la carpeta que contiene `index.html` (`PORTAFOLIO` si publicas este repositorio completo). Desactiva los comandos de instalación y compilación; usa `.` como directorio de salida si la interfaz pide uno. Publica y configura `siteUrl`. [Configuración de proyectos estáticos en Vercel](https://vercel.com/docs/builds/configure-a-build).
-
-### Netlify
-
-Arrastra la carpeta `PORTAFOLIO` a **Netlify Drop** para un despliegue manual. Para despliegue desde Git, deja vacío el comando de build y configura el directorio de publicación como `PORTAFOLIO` o `.` si el contenido ya está en la raíz. Configura `siteUrl` con la dirección obtenida. [Documentación oficial de Netlify](https://docs.netlify.com/deploy/create-deploys/).
-
-## Capturas del portafolio
-
-Capturas de la versión inicial renderizada con WebKit, anteriores a la incorporación del CV y el octavo proyecto:
-
-![Vista de escritorio del portafolio](assets/images/previews/desktop.png)
-
-[Ver captura móvil a 390 px](assets/images/previews/mobile.png).
-
-## Comprobaciones de la versión inicial
-
-- WebKit: apertura directa de `index.html`, siete tarjetas presentes y sin desbordamiento horizontal a 1920, 1440, 1024, 768, 430, 390 y 360 px. Distribución de tres, dos y una columna verificada.
-- Revisión visual de capturas de escritorio y móvil.
-- JavaScriptCore con DOM simulado: filtros combinados, acentos, múltiples términos, estado vacío, restablecimiento, validación del formulario, preparación de correo, siete detalles y proyecto inexistente.
-- Análisis estático: rutas locales, anclas, identificadores únicos, etiquetas de campos, carga con `defer`, sintaxis de JS/CSS, SVG .
-
-La revisión visual se realizó con WebKit; la lista siguiente permite repetir la comprobación en otros navegadores y con tus datos definitivos.
-
-## Verificación manual
-
-- Abrir `index.html` directamente y mediante Live Server.
-- Revisar a 1920, 1440, 1024, 768, 430, 390 y 360 px, sin desbordamiento horizontal.
-- Probar búsqueda «oracle», «API» y «declaraciones» junto a distintos filtros.
-- Confirmar el estado vacío de «Académicos», dado que aún no hay proyectos de esa categoría.
-- Abrir las ocho fichas y `project.html?id=999`.
-- Navegar con Tab y Enter; cerrar el menú con Escape.
-- Validar campos vacíos y correo incorrecto; configurar un correo real para probar el enlace `mailto:` y la copia.
-- Confirmar los enlaces de contacto y la ausencia de botones de descarga de CV.
-- Activar reducción de movimiento desde el sistema operativo.
-
-## Autor
-
-**Renato Rodríguez** · [LinkedIn](https://www.linkedin.com/in/renato-fidel-rodriguez-aguila-a18997284/).
+- Flask levanta el servidor y sirve todas las rutas (`/`, `/projects`,
+  `/projects/<id>`, `/api/projects`, `/api/contact`) sin errores.
+- Jinja2 renderiza `base.html`, los macros y las plantillas hijas
+  correctamente, incluyendo los estados vacíos cuando `portfolio.json` no
+  tiene contenido en una sección.
+- `portfolio.json` se lee en cada request sin necesidad de reiniciar el
+  servidor.
+- El Dark/Light mode persiste con `localStorage` y no produce parpadeo al
+  cargar la página.
+- El menú móvil, el indicador de sección activa, la barra de progreso de
+  scroll y el botón "volver arriba" funcionan.
+- Los filtros de proyectos (búsqueda + tecnología) actualizan la grilla sin
+  recargar la página.
+- El modal de certificaciones abre, cierra con `Esc`/click fuera y devuelve
+  el foco al elemento anterior.
+- El formulario de contacto valida los 4 campos y muestra errores inline.
+- No hay enlaces internos rotos ni rutas de `url_for` inválidas.
+- El diseño responde correctamente en 320px, 375px, 768px, 1024px y 1440px.

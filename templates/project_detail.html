@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section project-detail">
+  <div class="container">
+    <a href="{{ url_for('projects_page') }}" class="link-arrow link-arrow--back" data-aos="fade-right">
+      <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Volver a proyectos
+    </a>
+
+    <header class="project-detail__header" data-aos="fade-up">
+      <h1 class="project-detail__title">{{ project.name }}</h1>
+      <p class="project-detail__description">{{ project.description }}</p>
+
+      {% if project.technologies %}
+      <div class="tag-list">
+        {% for technology in project.technologies %}
+        <span class="tag">{{ technology }}</span>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      <div class="project-detail__links">
+        {% if project.github %}
+        <a href="{{ project.github }}" target="_blank" rel="noopener noreferrer" class="btn btn--outline">
+          <i class="fa-brands fa-github" aria-hidden="true"></i> Repositorio
+        </a>
+        {% endif %}
+        {% if project.demo %}
+        <a href="{{ project.demo }}" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Ver demo
+        </a>
+        {% endif %}
+      </div>
+    </header>
+
+    <div class="project-detail__hero-image" data-aos="fade-up">
+      {% if project.image %}
+        <img src="{{ url_for('static', filename='img/projects/' ~ project.image) }}" alt="Captura principal de {{ project.name }}" loading="lazy">
+      {% else %}
+        <div class="project-card__placeholder project-card__placeholder--lg"><i class="fa-solid fa-code" aria-hidden="true"></i></div>
+      {% endif %}
+    </div>
+
+    <div class="project-detail__content">
+      {% if project.problem %}
+      <article class="project-detail__block" data-aos="fade-up">
+        <h2><i class="fa-solid fa-circle-question" aria-hidden="true"></i> Problema</h2>
+        <p>{{ project.problem }}</p>
+      </article>
+      {% endif %}
+
+      {% if project.solution %}
+      <article class="project-detail__block" data-aos="fade-up">
+        <h2><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Solución</h2>
+        <p>{{ project.solution }}</p>
+      </article>
+      {% endif %}
+
+      {% if project.features %}
+      <article class="project-detail__block" data-aos="fade-up">
+        <h2><i class="fa-solid fa-list-check" aria-hidden="true"></i> Funcionalidades</h2>
+        <ul>
+          {% for feature in project.features %}
+          <li>{{ feature }}</li>
+          {% endfor %}
+        </ul>
+      </article>
+      {% endif %}
+
+      {% if project.architecture %}
+      <article class="project-detail__block" data-aos="fade-up">
+        <h2><i class="fa-solid fa-sitemap" aria-hidden="true"></i> Arquitectura</h2>
+        <p>{{ project.architecture }}</p>
+      </article>
+      {% endif %}
+
+      {% if project.results %}
+      <article class="project-detail__block" data-aos="fade-up">
+        <h2><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Resultados</h2>
+        <p>{{ project.results }}</p>
+      </article>
+      {% endif %}
+
+      {% if project.screenshots %}
+      <article class="project-detail__block" data-aos="fade-up">
+        <h2><i class="fa-solid fa-images" aria-hidden="true"></i> Capturas</h2>
+        <div class="screenshots-grid">
+          {% for screenshot in project.screenshots %}
+          <img src="{{ url_for('static', filename='img/projects/' ~ screenshot) }}" alt="Captura de {{ project.name }}" loading="lazy">
+          {% endfor %}
+        </div>
+      </article>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}
