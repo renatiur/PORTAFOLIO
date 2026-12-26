@@ -9,9 +9,18 @@
     "linkedin": "https://www.linkedin.com/in/renato-rodriguez-a18997284/",
     "cv_file": "CV_Renato_Rodriguez_publico.pdf",
     "stats": [
-      { "value": "90%", "label": "Automatización lograda en procesos institucionales (SERPOST)" },
-      { "value": "30%", "label": "Reducción en tiempo de respuesta de operaciones CRUD" },
-      { "value": "3", "label": "Proyectos de software completados" }
+      {
+        "value": "90%",
+        "label": "Automatización lograda en procesos institucionales (SERPOST)"
+      },
+      {
+        "value": "30%",
+        "label": "Reducción en tiempo de respuesta de operaciones CRUD"
+      },
+      {
+        "value": "3",
+        "label": "Proyectos de software completados"
+      }
     ]
   },
   "about": {
@@ -208,13 +217,76 @@
         "Automatización de aproximadamente el 90% del proceso manual de alertas de Declaraciones Juradas.",
         "Arquitectura escalable que centraliza el flujo de admisiones comerciales a nivel nacional e internacional."
       ],
-      "technologies": ["VB.NET", "C#", "Oracle Database", "PL/SQL", "SAP", "HTML", "CSS", "JavaScript", "API REST", "Swagger", "Tailwind CSS", "WCF"]
+      "technologies": [
+        "VB.NET",
+        "C#",
+        "Oracle Database",
+        "PL/SQL",
+        "SAP",
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "API REST",
+        "Swagger",
+        "Tailwind CSS",
+        "WCF"
+      ]
+    },
+    {
+      "company": "Telefónica Ingeniería y Seguridad",
+      "position": "Proyecto: Extensión del Nuevo Aeropuerto Jorge Chávez",
+      "date": "Sep 2024 - May 2025",
+      "description": "Instalación y certificación de infraestructura de red (cableado estructurado) en el proyecto de extensión del aeropuerto.",
+      "responsibilities": [
+        "Diseño y ejecución del peinado de cableado en gabinetes y bandejas con un estándar de organización que facilitó el mantenimiento.",
+        "Supervisión de cuadrillas técnicas en el tendido e instalación de cableado estructurado (cobre y fibra óptica), comisionando patch panels y ODFs.",
+        "Colaboración con equipos multidisciplinarios (Ingeniería Eléctrica y Civil) para optimizar rutas de canalización.",
+        "Elaboración y entrega de la documentación técnica final (planos y reportes de certificación) para la aceptación formal del cliente (LAP)."
+      ],
+      "achievements": [
+        "Reducción del 20% en tiempos de mantenimiento e identificación de fallas.",
+        "Certificación del 100% de los puntos bajo estándares TIA/EIA."
+      ],
+      "technologies": [
+        "Cableado Estructurado (Cat 6A, Fibra Óptica)",
+        "Estándares TIA/EIA",
+        "Equipos de Certificación",
+        "Planos",
+        "Normativas SST"
+      ]
+    },
+    {
+      "company": "Illapay Energy S.A.C.",
+      "position": "Proyecto: Extensión del Nuevo Aeropuerto Jorge Chávez",
+      "date": "May 2024 - Sep 2024",
+      "description": "Instalación y acondicionamiento de gabinetes de comunicaciones en salas técnicas y Data Centers.",
+      "responsibilities": [
+        "Instalación, montaje y acondicionamiento de gabinetes de comunicaciones en aproximadamente 60 salas de comunicaciones y 2 Data Centers.",
+        "Instalación y configuración de controladores EECC UM20, PDU, sensores de aniego y sensores de humedad para el monitoreo ambiental y operativo.",
+        "Configuración y puesta en funcionamiento de equipos, verificando conexiones, alimentación eléctrica y correcto funcionamiento.",
+        "Instalación y organización de infraestructura de comunicaciones con criterios de orden, seguridad y disponibilidad."
+      ],
+      "achievements": [],
+      "technologies": [
+        "Controladores EECC UM20",
+        "PDU",
+        "Sensores de aniego y humedad",
+        "Gabinetes de comunicaciones",
+        "Data Center"
+      ]
     }
   ],
   "education": [
     {
       "institution": "UPC — Universidad Peruana de Ciencias Aplicadas",
       "degree": "Ingeniería de Sistemas",
+      "date": "En curso",
+      "status": "En curso",
+      "description": ""
+    },
+    {
+      "institution": "UPC — WETALK",
+      "degree": "WETALK",
       "date": "En curso",
       "status": "En curso",
       "description": ""
@@ -261,7 +333,17 @@
       "description": "App nativa para iPhone que reemplaza el registro manual de gastos: administra tarjetas de crédito y débito, presupuesto mensual y recordatorios de pago.",
       "problem": "Llevar el control de gastos y de varias tarjetas de forma manual era lento y poco práctico en el día a día.",
       "solution": "App nativa en Swift/SwiftUI, desarrollada de principio a fin con apoyo de IA (Claude, ChatGPT), con base de datos local en SwiftData, registro rápido de gastos mediante Atajos y protección de datos sensibles.",
-      "technologies": ["Swift", "SwiftUI", "SwiftData", "App Intents", "Vision", "VisionKit", "LocalAuthentication", "UserNotifications", "Xcode"],
+      "technologies": [
+        "Swift",
+        "SwiftUI",
+        "SwiftData",
+        "App Intents",
+        "Vision",
+        "VisionKit",
+        "LocalAuthentication",
+        "UserNotifications",
+        "Xcode"
+      ],
       "features": [
         "Lógica financiera para varias tarjetas de crédito y débito: deuda pendiente, línea disponible, saldo con descuento y devolución automática, pagos y presupuesto mensual con historial por categoría.",
         "Escaneo de tarjetas con la cámara (VisionKit y Vision OCR), con validación mediante el algoritmo de Luhn y reconocimiento de la marca.",
@@ -272,7 +354,10 @@
       ],
       "github": "",
       "demo": "",
-      "screenshots": ["finanzas-inicio.png", "finanzas-tarjetas.png"],
+      "screenshots": [
+        "finanzas-inicio.png",
+        "finanzas-tarjetas.png"
+      ],
       "architecture": "App nativa iOS con SwiftUI para la interfaz y SwiftData como base de datos local; integración con el sistema mediante App Intents, Vision/VisionKit, LocalAuthentication y UserNotifications. Proyecto personal de 3 meses (2026).",
       "results": "Reemplaza mi registro manual de gastos y se usa en el día a día. Se depuraron errores de SwiftData y SwiftUI que provocaban cierres de la app."
     },
@@ -283,7 +368,14 @@
       "description": "Sistema web para la gestión de pre-admisiones y despachos de representantes comerciales, con flujo de solicitud y validación de recargas por roles.",
       "problem": "SERPOST necesitaba centralizar y digitalizar el proceso de admisiones y despachos de representantes comerciales a nivel nacional e internacional, gestionado antes de forma manual.",
       "solution": "Plataforma web desarrollada en C# con Oracle Database que implementa un flujo de pre-admisiones con roles diferenciados: el representante solicita una recarga y el cajero la valida, centralizando el control de admisiones.",
-      "technologies": ["C#", "Oracle Database", "PL/SQL", "HTML", "CSS", "JavaScript"],
+      "technologies": [
+        "C#",
+        "Oracle Database",
+        "PL/SQL",
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
       "features": [
         "Gestión de pre-admisiones de representantes comerciales.",
         "Rol Representante: solicitud de recarga.",
@@ -303,7 +395,17 @@
       "description": "Sistema web para la gestión de inventario, con autenticación, control de acceso por roles y operaciones CRUD completas.",
       "problem": "Necesidad de una plataforma para administrar productos e inventario con control de acceso seguro por roles.",
       "solution": "Aplicación web construida bajo el patrón MVC con capas separadas (Controller, Service, Repository), autenticación con Spring Security y persistencia con Spring Data JPA.",
-      "technologies": ["Java", "Spring Boot", "Spring Security", "Spring Data JPA", "Thymeleaf", "MySQL", "HTML", "CSS", "Bootstrap"],
+      "technologies": [
+        "Java",
+        "Spring Boot",
+        "Spring Security",
+        "Spring Data JPA",
+        "Thymeleaf",
+        "MySQL",
+        "HTML",
+        "CSS",
+        "Bootstrap"
+      ],
       "features": [
         "Autenticación y registro de usuarios con control de acceso por roles.",
         "Gestión completa (CRUD) de productos mediante controladores REST y vistas Thymeleaf.",
