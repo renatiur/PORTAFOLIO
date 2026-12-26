@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% import "_macros.html" as macros %}
+
+{% block content %}
+<section class="section projects-page">
+  <div class="container">
+    <div class="section__header" data-aos="fade-up">
+      <span class="section__eyebrow">Portafolio</span>
+      <h2 class="section__title">Proyectos</h2>
+      <p class="section__subtitle">Explora, busca y filtra por tecnología. Nuevos proyectos se agregan continuamente.</p>
+    </div>
+
+    <div class="projects-toolbar" data-aos="fade-up">
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input type="search" id="projectSearch" placeholder="Buscar proyecto por nombre..." aria-label="Buscar proyecto por nombre">
+      </div>
+
+      <div class="filter-box">
+        <label for="techFilter" class="visually-hidden">Filtrar por tecnología</label>
+        <select id="techFilter" aria-label="Filtrar por tecnología">
+          <option value="all">Todas las tecnologías</option>
+          {% for tech in technologies %}
+          <option value="{{ tech | lower }}">{{ tech }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    {% if projects %}
+    <div class="projects-grid" id="projectsGrid">
+      {% for project in projects %}
+      {{ macros.project_card(project) }}
+      {% endfor %}
+    </div>
+    <p class="projects-empty-filter" id="noResultsMessage" hidden>
+      No se encontraron proyectos que coincidan con tu búsqueda.
+    </p>
+    {% else %}
+    {{ macros.empty_state("fa-solid fa-diagram-project", "Aún no hay proyectos publicados", "Esta página ya está preparada con búsqueda y filtros por tecnología. En cuanto agregue proyectos a data/portfolio.json, aparecerán automáticamente aquí.") }}
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/projects.js') }}"></script>
+{% endblock %}

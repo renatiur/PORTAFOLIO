@@ -1,0 +1,320 @@
+{
+  "personal": {
+    "first_name": "Renato Rodriguez",
+    "role": "Estudiante de Ingeniería de Sistemas | Backend Developer",
+    "tagline": "Construyo soluciones backend robustas, aprendo arquitecturas escalables y disfruto convertir problemas complejos en código limpio y mantenible.",
+    "location": "",
+    "email": "renatorod32@gmail.com",
+    "github": "https://github.com/tu-usuario",
+    "linkedin": "https://linkedin.com/in/tu-usuario",
+    "cv_file": "CV.pdf",
+    "stats": [
+      { "value": "90%", "label": "Automatización lograda en procesos institucionales (SERPOST)" },
+      { "value": "30%", "label": "Reducción en tiempo de respuesta de operaciones CRUD" },
+      { "value": "3", "label": "Proyectos de software completados" }
+    ]
+  },
+  "about": {
+    "summary": [
+      "Soy estudiante de Ingeniería de Sistemas en la UPC, con experiencia práctica en el desarrollo y mantenimiento de sistemas empresariales e institucionales.",
+      "Me especializo en desarrollo backend, con dominio de Java (Spring Boot) y .NET (C#, VB.NET), además de una base sólida en Oracle Database y PL/SQL. He desarrollado e integrado sistemas reales en producción en SERPOST, incluyendo la migración de un sistema de escritorio a plataforma web, la automatización de procesos institucionales y la integración con SAP.",
+      "Aplico herramientas de Inteligencia Artificial, como Claude y ChatGPT, dentro de mi flujo de trabajo para optimizar código, analizar soluciones y mejorar mi productividad como desarrollador.",
+      "Mi objetivo es seguir profundizando en arquitectura de software, buenas prácticas de backend y bases de datos mientras completo mi formación, orientando siempre mi trabajo a la calidad del código, la optimización de procesos y la entrega de soluciones escalables."
+    ],
+    "focus_areas": [
+      "Desarrollo Backend",
+      "Java & Spring Boot",
+      ".NET (C#, VB.NET)",
+      "Bases de Datos (Oracle, SQL Server)",
+      "Integración de Sistemas (SAP)",
+      "Automatización de Procesos"
+    ]
+  },
+  "skills": {
+    "categories": [
+      {
+        "id": "backend",
+        "name": "Backend",
+        "icon": "fa-solid fa-server",
+        "technologies": [
+          {
+            "name": "Java",
+            "icon": "fa-brands fa-java",
+            "description": "Programación orientada a objetos y desarrollo backend."
+          },
+          {
+            "name": "Spring Boot",
+            "icon": "fa-solid fa-seedling",
+            "description": "Spring Security y Spring Data JPA para APIs y persistencia de datos."
+          },
+          {
+            "name": ".NET (C#, VB.NET, WCF)",
+            "icon": "fa-brands fa-microsoft",
+            "description": "Desarrollo y mantenimiento de sistemas empresariales en SERPOST."
+          },
+          {
+            "name": "PL/SQL",
+            "icon": "fa-solid fa-file-code",
+            "description": "Paquetes y procedimientos almacenados en Oracle Database."
+          },
+          {
+            "name": "API REST & Swagger",
+            "icon": "fa-solid fa-plug",
+            "description": "Diseño, documentación y consumo de servicios web."
+          },
+          {
+            "name": "Microservicios",
+            "icon": "fa-solid fa-diagram-project",
+            "description": ""
+          }
+        ]
+      },
+      {
+        "id": "databases",
+        "name": "Bases de Datos",
+        "icon": "fa-solid fa-database",
+        "technologies": [
+          {
+            "name": "Oracle Database",
+            "icon": "fa-solid fa-database",
+            "description": ""
+          },
+          {
+            "name": "SQL Server",
+            "icon": "fa-solid fa-database",
+            "description": ""
+          },
+          {
+            "name": "MySQL",
+            "icon": "fa-solid fa-database",
+            "description": ""
+          },
+          {
+            "name": "NoSQL",
+            "icon": "fa-solid fa-layer-group",
+            "description": ""
+          }
+        ]
+      },
+      {
+        "id": "frontend",
+        "name": "Frontend",
+        "icon": "fa-solid fa-display",
+        "technologies": [
+          {
+            "name": "HTML5",
+            "icon": "fa-brands fa-html5",
+            "description": ""
+          },
+          {
+            "name": "CSS3",
+            "icon": "fa-brands fa-css3-alt",
+            "description": ""
+          },
+          {
+            "name": "JavaScript",
+            "icon": "fa-brands fa-js",
+            "description": ""
+          },
+          {
+            "name": "Bootstrap",
+            "icon": "fa-brands fa-bootstrap",
+            "description": ""
+          },
+          {
+            "name": "Tailwind CSS",
+            "icon": "fa-solid fa-wind",
+            "description": ""
+          },
+          {
+            "name": "Thymeleaf",
+            "icon": "fa-solid fa-leaf",
+            "description": ""
+          }
+        ]
+      },
+      {
+        "id": "tools",
+        "name": "Herramientas",
+        "icon": "fa-solid fa-toolbox",
+        "technologies": [
+          {
+            "name": "Git",
+            "icon": "fa-brands fa-git-alt",
+            "description": ""
+          },
+          {
+            "name": "GitHub",
+            "icon": "fa-brands fa-github",
+            "description": ""
+          },
+          {
+            "name": "Visual Studio / VS Code",
+            "icon": "fa-solid fa-code",
+            "description": ""
+          },
+          {
+            "name": "IntelliJ IDEA & Eclipse",
+            "icon": "fa-solid fa-laptop-code",
+            "description": ""
+          },
+          {
+            "name": "Postman",
+            "icon": "fa-solid fa-paper-plane",
+            "description": ""
+          }
+        ]
+      },
+      {
+        "id": "devops",
+        "name": "DevOps / Cloud",
+        "icon": "fa-solid fa-cloud",
+        "technologies": []
+      },
+      {
+        "id": "others",
+        "name": "Otros",
+        "icon": "fa-solid fa-layer-group",
+        "technologies": [
+          {
+            "name": "Swift / SwiftUI (iOS)",
+            "icon": "fa-brands fa-swift",
+            "description": "Desarrollo de apps nativas para iPhone con SwiftData y Xcode."
+          },
+          {
+            "name": "SAP",
+            "icon": "fa-solid fa-industry",
+            "description": "Integración de procesos institucionales con SAP."
+          }
+        ]
+      }
+    ]
+  },
+  "experience": [
+    {
+      "company": "SERPOST – Servicio Postal del Perú",
+      "position": "Practicante de Sistemas",
+      "date": "Nov 2025 - Actualidad",
+      "description": "Desarrollo y mantenimiento de sistemas empresariales e institucionales, con foco en backend (VB.NET, C#, PL/SQL) e integración con SAP.",
+      "responsibilities": [
+        "Diseño e implementación de un sistema automatizado de alertas para Declaraciones Juradas de Intereses y Rentas.",
+        "Administración y optimización del sistema Fondo Presupuestal (mantenimiento evolutivo y correctivo).",
+        "Soporte técnico y desarrollo de nuevos requerimientos para el sistema RRCC (Representantes Comerciales Externos).",
+        "Liderazgo del desarrollo del nuevo sistema RRCC WEB para la gestión de admisiones nacionales e internacionales.",
+        "Desarrollo de consultas, paquetes y procedimientos almacenados en PL/SQL sobre Oracle Database.",
+        "Administración y publicación de contenido en el portal institucional y en la plataforma del Estado (GOB.PE)."
+      ],
+      "achievements": [
+        "Automatización de aproximadamente el 90% del proceso manual de alertas de Declaraciones Juradas.",
+        "Arquitectura escalable que centraliza el flujo de admisiones comerciales a nivel nacional e internacional."
+      ],
+      "technologies": ["VB.NET", "C#", "Oracle Database", "PL/SQL", "SAP", "HTML", "CSS", "JavaScript", "API REST", "Swagger", "Tailwind CSS", "WCF"]
+    }
+  ],
+  "education": [
+    {
+      "institution": "UPC — Universidad Peruana de Ciencias Aplicadas",
+      "degree": "Ingeniería de Sistemas",
+      "date": "En curso",
+      "status": "En curso",
+      "description": ""
+    },
+    {
+      "institution": "Cibertec",
+      "degree": "Computación e Informática",
+      "date": "2025",
+      "status": "Egresado",
+      "description": ""
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Software Testing",
+      "institution": "Udemy",
+      "date": "",
+      "image": "",
+      "description": "Fundamentos y buenas prácticas de testing de software.",
+      "link": ""
+    },
+    {
+      "name": "SQL Server",
+      "institution": "Udemy",
+      "date": "",
+      "image": "",
+      "description": "Diseño de bases de datos y consultas avanzadas en SQL Server.",
+      "link": ""
+    },
+    {
+      "name": "English for Developers & IT Professionals",
+      "institution": "Desafío Latam",
+      "date": "",
+      "image": "",
+      "description": "Inglés técnico orientado a documentación y comunicación en entornos de desarrollo.",
+      "link": ""
+    }
+  ],
+  "projects": [
+    {
+      "id": "finanzas-ios",
+      "name": "Finanzas — App iOS de control de gastos y tarjetas",
+      "image": "finanzas-inicio.png",
+      "description": "App nativa para iPhone que reemplaza el registro manual de gastos: administra tarjetas de crédito y débito, presupuesto mensual y recordatorios de pago.",
+      "problem": "Llevar el control de gastos y de varias tarjetas de forma manual era lento y poco práctico en el día a día.",
+      "solution": "App nativa en Swift/SwiftUI, desarrollada de principio a fin con apoyo de IA (Claude, ChatGPT), con base de datos local en SwiftData, registro rápido de gastos mediante Atajos y protección de datos sensibles.",
+      "technologies": ["Swift", "SwiftUI", "SwiftData", "App Intents", "Vision", "VisionKit", "LocalAuthentication", "UserNotifications", "Xcode"],
+      "features": [
+        "Lógica financiera para varias tarjetas de crédito y débito: deuda pendiente, línea disponible, saldo con descuento y devolución automática, pagos y presupuesto mensual con historial por categoría.",
+        "Escaneo de tarjetas con la cámara (VisionKit y Vision OCR), con validación mediante el algoritmo de Luhn y reconocimiento de la marca.",
+        "App Intents y Atajos para registrar gastos e ingresos sin abrir la app, mediante el Botón de Acción y automatizaciones con Apple Pay.",
+        "Seguridad: solo se almacenan los últimos 4 dígitos de cada tarjeta, con bloqueo mediante Face ID.",
+        "Notificaciones de fechas de corte, de pago y de uso alto de la línea.",
+        "Interfaz con Liquid Glass y modo claro y oscuro."
+      ],
+      "github": "",
+      "demo": "",
+      "screenshots": ["finanzas-inicio.png", "finanzas-tarjetas.png"],
+      "architecture": "App nativa iOS con SwiftUI para la interfaz y SwiftData como base de datos local; integración con el sistema mediante App Intents, Vision/VisionKit, LocalAuthentication y UserNotifications. Proyecto personal de 3 meses (2026).",
+      "results": "Reemplaza mi registro manual de gastos y se usa en el día a día. Se depuraron errores de SwiftData y SwiftUI que provocaban cierres de la app."
+    },
+    {
+      "id": "rrcc-web-serpost",
+      "name": "RRCC WEB — Admisiones y Despachos",
+      "image": "",
+      "description": "Sistema web para la gestión de pre-admisiones y despachos de representantes comerciales, con flujo de solicitud y validación de recargas por roles.",
+      "problem": "SERPOST necesitaba centralizar y digitalizar el proceso de admisiones y despachos de representantes comerciales a nivel nacional e internacional, gestionado antes de forma manual.",
+      "solution": "Plataforma web desarrollada en C# con Oracle Database que implementa un flujo de pre-admisiones con roles diferenciados: el representante solicita una recarga y el cajero la valida, centralizando el control de admisiones.",
+      "technologies": ["C#", "Oracle Database", "PL/SQL", "HTML", "CSS", "JavaScript"],
+      "features": [
+        "Gestión de pre-admisiones de representantes comerciales.",
+        "Rol Representante: solicitud de recarga.",
+        "Rol Cajero: validación de las recargas solicitadas.",
+        "Centraliza el flujo de admisiones y despachos a nivel nacional e internacional."
+      ],
+      "github": "",
+      "demo": "https://webservice.serpost.com.pe/Web_Serpost_RRCC",
+      "screenshots": [],
+      "architecture": "Aplicación web en C# con Oracle Database como motor de persistencia, con lógica de negocio basada en roles (Representante / Cajero) para el flujo de solicitud y validación. Proyecto en evolución continua.",
+      "results": ""
+    },
+    {
+      "id": "control-de-stock",
+      "name": "Control de Stock",
+      "image": "",
+      "description": "Sistema web para la gestión de inventario, con autenticación, control de acceso por roles y operaciones CRUD completas.",
+      "problem": "Necesidad de una plataforma para administrar productos e inventario con control de acceso seguro por roles.",
+      "solution": "Aplicación web construida bajo el patrón MVC con capas separadas (Controller, Service, Repository), autenticación con Spring Security y persistencia con Spring Data JPA.",
+      "technologies": ["Java", "Spring Boot", "Spring Security", "Spring Data JPA", "Thymeleaf", "MySQL", "HTML", "CSS", "Bootstrap"],
+      "features": [
+        "Autenticación y registro de usuarios con control de acceso por roles.",
+        "Gestión completa (CRUD) de productos mediante controladores REST y vistas Thymeleaf.",
+        "Validaciones de datos con Hibernate Validator.",
+        "Interfaz responsiva construida con Bootstrap."
+      ],
+      "github": "",
+      "demo": "",
+      "screenshots": [],
+      "architecture": "Arquitectura en capas bajo el patrón MVC (Controller, Service, Repository), con Spring Data JPA sobre MySQL para la persistencia de datos.",
+      "results": "Reducción del tiempo de respuesta de las operaciones CRUD en un 30% y mejora de la seguridad de acceso."
+    }
+  ]
+}

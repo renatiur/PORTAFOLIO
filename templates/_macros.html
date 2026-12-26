@@ -1,0 +1,107 @@
+{# Reusable Jinja2 macros shared across templates. #}
+
+{% macro empty_state(icon, title, text) %}
+<div class="empty-state" data-aos="fade-up">
+  <i class="{{ icon }} empty-state__icon" aria-hidden="true"></i>
+  <p class="empty-state__title">{{ title }}</p>
+  <p class="empty-state__text">{{ text }}</p>
+</div>
+{% endmacro %}
+
+{% macro tech_card(tech) %}
+<div class="tech-card" tabindex="0">
+  {% if tech.icon %}<i class="{{ tech.icon }} tech-card__icon" aria-hidden="true"></i>{% endif %}
+  <span class="tech-card__name">{{ tech.name }}</span>
+  {% if tech.description %}<p class="tech-card__description">{{ tech.description }}</p>{% endif %}
+</div>
+{% endmacro %}
+
+{% macro timeline_item(item, kind) %}
+<article class="timeline-item" data-aos="fade-up">
+  <div class="timeline-item__marker" aria-hidden="true"></div>
+  <div class="timeline-item__card">
+    <div class="timeline-item__header">
+      <div>
+        {% if kind == "experience" %}
+          <h3 class="timeline-item__title">{{ item.position }}</h3>
+          <p class="timeline-item__subtitle">{{ item.company }}</p>
+        {% else %}
+          <h3 class="timeline-item__title">{{ item.degree }}</h3>
+          <p class="timeline-item__subtitle">{{ item.institution }}</p>
+        {% endif %}
+      </div>
+      <span class="timeline-item__date">{{ item.date }}</span>
+    </div>
+    {% if item.status %}<span class="badge badge--status">{{ item.status }}</span>{% endif %}
+    {% if item.description %}<p class="timeline-item__description">{{ item.description }}</p>{% endif %}
+    {% if item.responsibilities %}
+    <ul class="timeline-item__list">
+      {% for responsibility in item.responsibilities %}
+      <li>{{ responsibility }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    {% if item.achievements %}
+    <ul class="timeline-item__list timeline-item__list--achievements">
+      {% for achievement in item.achievements %}
+      <li><i class="fa-solid fa-trophy" aria-hidden="true"></i> {{ achievement }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    {% if item.technologies %}
+    <div class="tag-list">
+      {% for technology in item.technologies %}
+      <span class="tag">{{ technology }}</span>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</article>
+{% endmacro %}
+
+{% macro cert_card(cert, index) %}
+<button type="button" class="cert-card" data-cert-index="{{ index }}" aria-haspopup="dialog">
+  <div class="cert-card__image">
+    {% if cert.image %}
+      <img src="{{ url_for('static', filename='img/certificates/' ~ cert.image) }}" alt="Certificado: {{ cert.name }}" loading="lazy">
+    {% else %}
+      <i class="fa-solid fa-award" aria-hidden="true"></i>
+    {% endif %}
+  </div>
+  <div class="cert-card__body">
+    <h3 class="cert-card__title">{{ cert.name }}</h3>
+    <p class="cert-card__institution">{{ cert.institution }}</p>
+    <span class="cert-card__date">{{ cert.date }}</span>
+  </div>
+</button>
+{% endmacro %}
+
+{% macro project_card(project) %}
+<article class="project-card" data-aos="fade-up" data-project-tech="{{ project.technologies | default([]) | join(',') | lower }}" data-project-name="{{ project.name | lower }}">
+  <a href="{{ url_for('project_detail', project_id=project.id) }}" class="project-card__thumb" aria-label="Ver detalle de {{ project.name }}">
+    {% if project.image %}
+      <img src="{{ url_for('static', filename='img/projects/' ~ project.image) }}" alt="Captura de {{ project.name }}" loading="lazy">
+    {% else %}
+      <div class="project-card__placeholder"><i class="fa-solid fa-code" aria-hidden="true"></i></div>
+    {% endif %}
+  </a>
+  <div class="project-card__body">
+    <h3 class="project-card__title">
+      <a href="{{ url_for('project_detail', project_id=project.id) }}">{{ project.name }}</a>
+    </h3>
+    <p class="project-card__description">{{ project.description }}</p>
+    {% if project.technologies %}
+    <div class="tag-list">
+      {% for technology in project.technologies %}
+      <span class="tag">{{ technology }}</span>
+      {% endfor %}
+    </div>
+    {% endif %}
+    <div class="project-card__links">
+      <a href="{{ url_for('project_detail', project_id=project.id) }}" class="link-arrow">Ver detalle <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      {% if project.github %}<a href="{{ project.github }}" target="_blank" rel="noopener noreferrer" aria-label="Repositorio de {{ project.name }} en GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>{% endif %}
+      {% if project.demo %}<a href="{{ project.demo }}" target="_blank" rel="noopener noreferrer" aria-label="Demo en vivo de {{ project.name }}"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>{% endif %}
+    </div>
+  </div>
+</article>
+{% endmacro %}

@@ -1,0 +1,280 @@
+{% extends "base.html" %}
+{% import "_macros.html" as macros %}
+
+{% block content %}
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <div class="container hero__grid">
+    <div class="hero__content">
+      <p class="hero__eyebrow" data-aos="fade-up">Hola, soy {{ personal.first_name | default('Renato') }} 👋</p>
+      <h1 class="hero__title" data-aos="fade-up" data-aos-delay="80">
+        {{ personal.first_name | default('Renato') }}
+      </h1>
+      <p class="hero__role" data-aos="fade-up" data-aos-delay="140">{{ personal.role }}</p>
+      <p class="hero__tagline" data-aos="fade-up" data-aos-delay="200">{{ personal.tagline }}</p>
+
+      <div class="hero__actions" data-aos="fade-up" data-aos-delay="260">
+        <a href="{{ url_for('index') }}#projects" class="btn btn--primary">
+          <i class="fa-solid fa-diagram-project" aria-hidden="true"></i> Ver proyectos
+        </a>
+        <a href="{{ url_for('static', filename='documents/' ~ (personal.cv_file | default('CV.pdf'))) }}" class="btn btn--outline" download>
+          <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Descargar CV
+        </a>
+      </div>
+
+      <div class="hero__socials" data-aos="fade-up" data-aos-delay="320">
+        {% if personal.github %}
+        <a href="{{ personal.github }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+        {% endif %}
+        {% if personal.linkedin %}
+        <a href="{{ personal.linkedin }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
+        {% endif %}
+        {% if personal.email %}
+        <a href="mailto:{{ personal.email }}" aria-label="Enviar correo"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="hero__visual" data-aos="fade-left" data-aos-delay="160" aria-hidden="true">
+      <div class="terminal">
+        <div class="terminal__bar">
+          <span class="terminal__dot terminal__dot--red"></span>
+          <span class="terminal__dot terminal__dot--yellow"></span>
+          <span class="terminal__dot terminal__dot--green"></span>
+          <span class="terminal__title">backend@renato: ~</span>
+        </div>
+        <pre class="terminal__body"><code id="terminalCode"></code><span class="terminal__cursor">&#9608;</span></pre>
+      </div>
+    </div>
+  </div>
+
+  <a href="{{ url_for('index') }}#about" class="scroll-cue" aria-label="Bajar a la sección Sobre mí">
+    <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+  </a>
+</section>
+
+<!-- ================= SOBRE MÍ ================= -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="section__header" data-aos="fade-up">
+      <span class="section__eyebrow">Conóceme</span>
+      <h2 class="section__title">Sobre mí</h2>
+    </div>
+
+    <div class="about__grid">
+      <div class="about__text" data-aos="fade-up" data-aos-delay="80">
+        {% if data.about.summary %}
+          {% for paragraph in data.about.summary %}
+          <p>{{ paragraph }}</p>
+          {% endfor %}
+        {% else %}
+          {{ macros.empty_state("fa-solid fa-user", "Perfil en construcción", "Muy pronto agregaré mi formación, intereses tecnológicos y objetivos profesionales en esta sección.") }}
+        {% endif %}
+
+        {% if data.about.focus_areas %}
+        <div class="focus-areas">
+          {% for area in data.about.focus_areas %}
+          <span class="tag tag--outline"><i class="fa-solid fa-check" aria-hidden="true"></i> {{ area }}</span>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+
+      {% if personal.stats %}
+      <div class="about__stats" data-aos="fade-up" data-aos-delay="160">
+        {% for stat in personal.stats %}
+        <div class="stat-card">
+          <span class="stat-card__value">{{ stat.value }}</span>
+          <span class="stat-card__label">{{ stat.label }}</span>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- ================= TECNOLOGÍAS ================= -->
+<section class="section section--alt" id="skills">
+  <div class="container">
+    <div class="section__header" data-aos="fade-up">
+      <span class="section__eyebrow">Stack</span>
+      <h2 class="section__title">Tecnologías</h2>
+    </div>
+
+    {% set has_any_tech = data.skills.categories | selectattr('technologies') | list %}
+    {% if has_any_tech %}
+    <div class="skills__categories">
+      {% for category in data.skills.categories %}
+      {% if category.technologies %}
+      <div class="skills__category" data-aos="fade-up">
+        <h3 class="skills__category-title"><i class="{{ category.icon }}" aria-hidden="true"></i> {{ category.name }}</h3>
+        <div class="tech-grid">
+          {% for tech in category.technologies %}
+          {{ macros.tech_card(tech) }}
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+      {% endfor %}
+    </div>
+    {% else %}
+    {{ macros.empty_state("fa-solid fa-layer-group", "Stack en construcción", "Estoy documentando las tecnologías con las que trabajo. Vuelve pronto para ver el detalle.") }}
+    {% endif %}
+  </div>
+</section>
+
+<!-- ================= EXPERIENCIA ================= -->
+<section class="section" id="experience">
+  <div class="container">
+    <div class="section__header" data-aos="fade-up">
+      <span class="section__eyebrow">Trayectoria</span>
+      <h2 class="section__title">Experiencia</h2>
+    </div>
+
+    {% if data.experience %}
+    <div class="timeline">
+      {% for item in data.experience %}
+      {{ macros.timeline_item(item, "experience") }}
+      {% endfor %}
+    </div>
+    {% else %}
+    {{ macros.empty_state("fa-solid fa-briefcase", "Sin experiencia registrada aún", "Esta sección está lista para mostrar mi experiencia profesional apenas la agregue en data/portfolio.json.") }}
+    {% endif %}
+  </div>
+</section>
+
+<!-- ================= PROYECTOS (preview) ================= -->
+<section class="section section--alt" id="projects">
+  <div class="container">
+    <div class="section__header" data-aos="fade-up">
+      <span class="section__eyebrow">Trabajo</span>
+      <h2 class="section__title">Proyectos</h2>
+    </div>
+
+    {% if data.projects %}
+    <div class="projects-grid">
+      {% for project in data.projects[:3] %}
+      {{ macros.project_card(project) }}
+      {% endfor %}
+    </div>
+    {% else %}
+    {{ macros.empty_state("fa-solid fa-diagram-project", "Proyectos próximamente", "Estoy preparando mis proyectos para mostrarlos aquí. La página de proyectos ya está lista para recibirlos.") }}
+    {% endif %}
+
+    <div class="section__cta" data-aos="fade-up">
+      <a href="{{ url_for('projects_page') }}" class="btn btn--outline">
+        Ver todos los proyectos <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EDUCACIÓN ================= -->
+<section class="section" id="education">
+  <div class="container">
+    <div class="section__header" data-aos="fade-up">
+      <span class="section__eyebrow">Formación</span>
+      <h2 class="section__title">Educación</h2>
+    </div>
+
+    {% if data.education %}
+    <div class="timeline">
+      {% for item in data.education %}
+      {{ macros.timeline_item(item, "education") }}
+      {% endfor %}
+    </div>
+    {% else %}
+    {{ macros.empty_state("fa-solid fa-graduation-cap", "Formación en construcción", "Aquí se mostrará mi trayectoria académica: institución, carrera y estado actual.") }}
+    {% endif %}
+  </div>
+</section>
+
+<!-- ================= CERTIFICACIONES ================= -->
+<section class="section section--alt" id="certifications">
+  <div class="container">
+    <div class="section__header" data-aos="fade-up">
+      <span class="section__eyebrow">Aprendizaje continuo</span>
+      <h2 class="section__title">Certificaciones</h2>
+    </div>
+
+    {% if data.certifications %}
+    <div class="certs-grid">
+      {% for cert in data.certifications %}
+      {{ macros.cert_card(cert, loop.index0) }}
+      {% endfor %}
+    </div>
+    {% else %}
+    {{ macros.empty_state("fa-solid fa-award", "Certificaciones en camino", "Cuando complete nuevas certificaciones, aparecerán aquí con su institución, fecha y enlace de verificación.") }}
+    {% endif %}
+  </div>
+</section>
+
+<!-- ================= CONTACTO ================= -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="section__header" data-aos="fade-up">
+      <span class="section__eyebrow">Hablemos</span>
+      <h2 class="section__title">Contacto</h2>
+      <p class="section__subtitle">¿Tienes un proyecto en mente o una oportunidad? Escríbeme.</p>
+    </div>
+
+    <div class="contact__grid">
+      <form class="contact-form" id="contactForm" novalidate data-aos="fade-up">
+        <div class="form-group">
+          <label for="contactName">Nombre</label>
+          <input type="text" id="contactName" name="name" autocomplete="name" required aria-describedby="contactNameError">
+          <span class="form-error" id="contactNameError" role="alert"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="contactEmail">Email</label>
+          <input type="email" id="contactEmail" name="email" autocomplete="email" required aria-describedby="contactEmailError">
+          <span class="form-error" id="contactEmailError" role="alert"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="contactSubject">Asunto</label>
+          <input type="text" id="contactSubject" name="subject" required aria-describedby="contactSubjectError">
+          <span class="form-error" id="contactSubjectError" role="alert"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="contactMessage">Mensaje</label>
+          <textarea id="contactMessage" name="message" rows="5" required aria-describedby="contactMessageError"></textarea>
+          <span class="form-error" id="contactMessageError" role="alert"></span>
+        </div>
+
+        <button type="submit" class="btn btn--primary btn--full">
+          <span class="btn__label">Enviar mensaje</span>
+          <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+        </button>
+      </form>
+
+      <div class="contact__info" data-aos="fade-up" data-aos-delay="120">
+        <p>También puedes encontrarme directamente en:</p>
+        <ul class="contact__links">
+          {% if personal.email %}
+          <li><a href="mailto:{{ personal.email }}"><i class="fa-solid fa-envelope" aria-hidden="true"></i> {{ personal.email }}</a></li>
+          {% endif %}
+          {% if personal.github %}
+          <li><a href="{{ personal.github }}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a></li>
+          {% endif %}
+          {% if personal.linkedin %}
+          <li><a href="{{ personal.linkedin }}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn</a></li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script type="application/json" id="certificationsData">{{ data.certifications | default([]) | tojson }}</script>
+<script src="{{ url_for('static', filename='js/terminal.js') }}"></script>
+<script src="{{ url_for('static', filename='js/modal.js') }}"></script>
+<script src="{{ url_for('static', filename='js/contact.js') }}"></script>
+{% endblock %}
